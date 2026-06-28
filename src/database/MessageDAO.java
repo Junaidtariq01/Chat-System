@@ -34,6 +34,21 @@ public class MessageDAO {
         }
     }
 
+    public static void deleteAllMessages() {
+        String sql = "DELETE FROM messages";
+    
+        try (
+                Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql))
+
+                {ps.executeUpdate();
+        } catch (Exception e) {
+    
+            e.printStackTrace();
+        }
+            
+        }
+
     public static List<String> getRoomMessages(
             String room){
 

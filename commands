@@ -2,8 +2,8 @@ Root compile:
 javac -cp ".;lib\mysql-connector-j-9.7.0.jar" src\database\*.java src\models\*.java src\client\*.java src\server\*.java
 javac -cp ".;lib\mysql-connector-j-9.7.0.jar" src\security\*.java src\database\*.java src\models\*.java src\client\*.java src\server\*.java
 javac -cp ".;lib\mysql-connector-j-9.7.0.jar" src\utils\*.java src\security\*.java src\database\*.java src\models\*.java src\client\*.java src\server\*.java
-
-
+javac -cp ".;lib\mysql-connector-j-9.7.0.jar" src\database\*.java src\security\*.java src\utils\*.java src\models\*.java src\client\*.java src\server\*.java
+javac -cp ".;lib\mysql-connector-j-9.7.0.jar" src\security\*.java src\utils\*.java src\database\*.java src\models\*.java src\client\*.java src\server\*.java
 
 Start Server:
 java -cp ".;src;lib\mysql-connector-j-9.7.0.jar" server.ChatServer

@@ -1,9 +1,9 @@
 package client;
 
+import database.DatabaseStarter;
 import database.UserDAO;
-
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class LoginFrame extends JFrame {
 
@@ -89,9 +89,11 @@ public class LoginFrame extends JFrame {
         }
     }
 
-    public static void main(String[] args) {
+ public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(
-                LoginFrame::new);
-    }
+    DatabaseStarter.startMySQL();
+
+    SwingUtilities.invokeLater(
+            LoginFrame::new);
+ }
 }

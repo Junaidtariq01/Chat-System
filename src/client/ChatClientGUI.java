@@ -1,5 +1,6 @@
 package client;
 
+import database.MessageDAO;
 import java.awt.*;
 import java.io.*;
 import java.net.Socket;
@@ -14,7 +15,9 @@ public class ChatClientGUI extends JFrame {
     private JTextField messageField;
 
     private JButton sendButton;
-
+    
+    private JButton clearButton;
+    
     private DefaultListModel<String> userModel;
 
     private JList<String> userList;
@@ -170,7 +173,7 @@ public class ChatClientGUI extends JFrame {
 
             JLabel title =
                     new JLabel(
-                            " 💬 Java Chat System");
+                            " Java Chat System");
 
             title.setForeground(Color.WHITE);
 
@@ -245,8 +248,16 @@ public class ChatClientGUI extends JFrame {
                                     8,
                                     10)));
 
-            sendButton =
-                    new JButton("Send");
+            sendButton = new JButton("Send");
+
+            clearButton = new JButton("Clear Chat");
+
+        clearButton.setBackground(new Color(220, 53, 69));
+        clearButton.setForeground(Color.WHITE);
+        clearButton.setFocusPainted(false);
+        clearButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        clearButton.setCursor(
+        Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
             sendButton.setFocusPainted(false);
 
@@ -268,12 +279,23 @@ public class ChatClientGUI extends JFrame {
                     messageField,
                     BorderLayout.CENTER);
 
-            bottomPanel.add(
-                    sendButton,
-                    BorderLayout.EAST);
+        JPanel buttonPanel = new JPanel(new GridLayout(1,2,8,0));
+        
+        buttonPanel.setBackground(panelDark);
+        
+        buttonPanel.add(clearButton);
+        
+        buttonPanel.add(sendButton);
+        
+        bottomPanel.add(
+                buttonPanel,
+                BorderLayout.EAST);
 
             add(bottomPanel,
                     BorderLayout.SOUTH);
+
+
+
 
             // =========================
             // ONLINE USERS PANEL
@@ -297,7 +319,7 @@ public class ChatClientGUI extends JFrame {
             userList.setFont(
                     new Font(
                             "Segoe UI",
-                            Font.PLAIN,
+                            Font.BOLD,
                             14));
 
             JScrollPane userScroll =
@@ -319,13 +341,16 @@ public class ChatClientGUI extends JFrame {
                                     "Segoe UI",
                                     Font.BOLD,
                                     14),
-                            Color.WHITE));
+                            Color.black));
 
             add(userScroll,
                     BorderLayout.EAST);
 
             sendButton.addActionListener(
                     e -> sendMessage());
+
+            clearButton.addActionListener(
+                    e -> clearChat());
 
             messageField.addActionListener(
                     e -> sendMessage());
@@ -448,6 +473,27 @@ public class ChatClientGUI extends JFrame {
             }
         });
     }
+
+
+        private void clearChat() {
+
+            int option = JOptionPane.showConfirmDialog(
+                    this,
+                    "Delete ALL chat history?",
+                    "Confirm",
+                    JOptionPane.YES_NO_OPTION);
+
+            if(option == JOptionPane.YES_OPTION){
+
+                MessageDAO.deleteAllMessages();
+
+                chatArea.setText("");
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Chat history deleted successfully.");
+            }
+        }
 
     private void sendMessage() {
 
